@@ -43,10 +43,10 @@ PRODUTOS = {
     },
     3: {
         "id": 3,
-        "nome": "camisa boxy light bite drop3",
-        "titulo": "Camisa Boxy Light Bite Drop 03",
+        "nome": "camisa trap",
+        "titulo": "camisa trap",
         "preco": 149.90,
-        "imagem": "imagens/camisas/camisa 3.webp",
+        "imagem": "imagens/camisas/camisa trap.webp",
         "descricao": "Edição leve com visual clean, caimento amplo e acabamento premium.",
         "tamanhos": ["P", "M", "G", "GG", "XG", "2XG"],
         "categoria": "Camisetas",
@@ -116,11 +116,12 @@ PRODUTOS = {
     # ATENÇÃO: preço, descrição e medidas abaixo são provisórios; ajuste.
     40: {
         "id": 40,
-        "nome": "camisa polo black",
-        "titulo": "Camisa Polo Black",
+
+        "nome": "camisa box blue cartier",
+        "titulo": "camisa box blue cartier",
         "preco": 139.90,
-        "imagem": "imagens/camisas/polo black (1).webp",
-        "descricao": "Camisa Polo Black com estampa exclusiva e caimento oversized.",
+        "imagem": "imagens/camisas/camisa box blue cartier.jpeg",
+        "descricao": "camisa box blue cartier com estampa exclusiva e caimento oversized.",
         "tamanhos": ["P", "M", "G", "GG", "XG"],
         "categoria": "Camisetas",
         "medidas": [
@@ -133,11 +134,11 @@ PRODUTOS = {
     },
     41: {
         "id": 41,
-        "nome": "camisa boxy red los angeles",
-        "titulo": "Camisa Boxy Red Los Angeles",
+        "nome": "camisa box hali stetic",
+        "titulo": "camisa box hali stetic",
+        "imagem": "imagens/camisas/camisa box hali stetic.jpeg",
         "preco": 139.90,
-        "imagem": "imagens/camisas/camisa box red los angeles.webp",
-        "descricao": "Camisa Boxy Red Los Angeles com visual urbano e tecido encorpado.",
+        "descricao": " camisa box hali stetic urbano e tecido encorpado.",
         "tamanhos": ["P", "M", "G", "GG", "XG"],
         "categoria": "Camisetas",
         "medidas": [
@@ -150,11 +151,11 @@ PRODUTOS = {
     },
     42: {
         "id": 42,
-        "nome": "camisa boxy jersey 22",
-        "titulo": "Camisa Boxy Jersey 22",
+        "nome": "camisa box blue listrad",
+        "titulo": "camisa box blue listrad",
         "preco": 139.90,
-        "imagem": "imagens/camisas/camisa box jersey 22.webp",
-        "descricao": "Camisa Boxy Jersey 22 com estilo esportivo e caimento streetwear amplo.",
+        "imagem": "imagens/camisas/camisa box blue listrad.jpeg",
+        "descricao": "Camisa box blue listrad com estilo esportivo e caimento streetwear amplo.",
         "tamanhos": ["P", "M", "G", "GG", "XG"],
         "categoria": "Camisetas",
         "medidas": [
@@ -184,6 +185,42 @@ PRODUTOS = {
             {"tamanho": "XG", "Q": 99, "A": 114, "L": 41},
         ],
     },
+    
+     43: {
+            "id": 43,
+            "nome": "conjunto Los Angeles",
+            "titulo": "Conjunto Los Angeles",
+            "preco": 200.00,
+            "imagem": "imagens/blusas_Conjuntos/Conjunto Los Angeles.webp",
+            "descricao": "Moletom leve com capuz e calça em modelo confortável.",
+            "tamanhos": ["P", "M", "G", "GG", "XG"],
+            "categoria": "Conjuntos",
+            "medidas": [
+                {"tamanho": "P", "Q": 83.5, "A": 111, "L": 36.5},
+                {"tamanho": "M", "Q": 85.5, "A": 112, "L": 37.5},
+                {"tamanho": "G", "Q": 93, "A": 113, "L": 38.5},
+                {"tamanho": "GG", "Q": 95, "A": 113, "L": 39.5},
+                {"tamanho": "XG", "Q": 99, "A": 114, "L": 41},
+            ],
+        },
+     
+     44: {
+          "id": 44,
+          "nome": "Conjunto Pavtros preto",
+          "titulo": "Conjunto Pavtros preto",
+          "preco": 180.00,
+          "imagem": "imagens/blusas_Conjuntos/Conjunto Pavtros preto.webp",
+          "descricao": "Moletom leve com camiseta e calça em modelo confortável.",
+          "tamanhos": ["P", "M", "G", "GG", "XG"],
+          "categoria": "Conjuntos",
+          "medidas": [
+                     {"tamanho": "P", "Q": 83.5, "A": 111, "L": 36.5},
+                     {"tamanho": "M", "Q": 85.5, "A": 112, "L": 37.5},
+                     {"tamanho": "G", "Q": 93, "A": 113, "L": 38.5},
+                     {"tamanho": "GG", "Q": 95, "A": 113, "L": 39.5},
+                     {"tamanho": "XG", "Q": 99, "A": 114, "L": 41},
+                 ],
+             },
     8: {
         "id": 8,
         "nome": "conjunto UK drop2",
