@@ -103,7 +103,11 @@ CREATE TABLE IF NOT EXISTS itens_pedido (
     tamanho VARCHAR(10) NOT NULL,
     quantidade INT NOT NULL,
     preco_unitario DECIMAL(10,2) NOT NULL,
+
     CONSTRAINT fk_itens_pedidos FOREIGN KEY (id_pedido) REFERENCES pedidos(id_pedido) ON DELETE CASCADE,
+
+    CONSTRAINT fk_itens_pedidos FOREIGN KEY (id_pedido) REFERENCES pedidos(id_pedido),
+
     CONSTRAINT fk_itens_produtos FOREIGN KEY (id_produto) REFERENCES produtos(id_produto),
     CONSTRAINT uq_item_pedido UNIQUE (id_pedido, id_produto, tamanho)
 ) ENGINE=InnoDB;
@@ -138,17 +142,17 @@ ON DUPLICATE KEY UPDATE
 INSERT INTO produtos (id_produto, id_categoria, nome_produto, descricao, preco, estoque, imagem_url) VALUES
 (1, 1, 'Camisa Boxy Dark Angel Drop 01', 'Modelagem ampla com corte streetwear moderno, algodão encorpado e acabamento premium.', 129.90, 45, 'imagens/camisas/camisa 1.webp'),
 (2, 1, 'Camisa Boxy Black Bite Drop 02', 'Corte oversized com visual urbano, estampa marcante e tecido confortável.', 139.90, 40, 'imagens/camisas/camisa 2.webp'),
-(3, 1, 'Camisa Boxy Light Bite Drop 03', 'Edição leve com visual clean, caimento amplo e acabamento premium.', 149.90, 35, 'imagens/camisas/camisa 3.webp'),
+(3, 1, 'camisa-box-blue-listrad', 'Corte oversized com visual urbano, estampa marcante e tecido confortável.', 149.90, 35, 'imagens/camisas/camisa-box-blue-listrad.webp'),
 (4, 1, 'Camisa Boxy Brasilian Once', 'Camisa Boxy Brasilian Once com estampa exclusiva e caimento oversized.', 139.90, 40, 'imagens/camisas/camisa boxy brasilian once.webp'),
 (5, 1, 'Camisa Boxy Come In', 'Camisa Boxy Come In com estampa urbana e tecido encorpado.', 139.90, 40, 'imagens/camisas/camisa boxy come in.webp'),
 (6, 1, 'Camisa Boxy Good Plan', 'Camisa Boxy Good Plan com caimento streetwear amplo.', 139.90, 40, 'imagens/camisas/camisa boxy good plan.webp'),
 (7, 2, 'Conjunto Cinza Street Drop 01', 'Moletom pesado com capuz e calça em modelo confortável.', 289.90, 20, 'imagens/blusas_Conjuntos/conjunto moletom cinza.webp'),
 (8, 2, 'Conjunto UK Drop 02', 'Visual urbano e com textura premium.', 299.90, 20, 'imagens/blusas_Conjuntos/USA.webp'),
-(9, 2, 'Conjunto Branco Street Drop 03', 'Estilo minimalista com acabamento refinado e tecido macio.', 319.90, 18, 'imagens/blusas_Conjuntos/conjunto branco copy.webp'),
+(9, 2, 'conjunto branco', 'Estilo minimalista com acabamento refinado e tecido macio.', 319.90, 18, 'imagens/blusas_Conjuntos/conjunto branco.webp'),
 (10, 2, 'Conjunto Blue Street Drop 04', 'Conjunto em tom azul com visual esportivo e premium.', 329.90, 15, 'imagens/blusas_Conjuntos/conj2.webp'),
 (11, 2, 'Conjunto Camuflado Street Drop 05', 'Estampa camuflada com visual robusto e capuz reforçado.', 339.90, 15, 'imagens/blusas_Conjuntos/conj3.webp'),
 (12, 2, 'Conjunto Cimento Street Drop 06', 'Tom cimento com acabamento refinado e caimento largo.', 349.90, 12, 'imagens/blusas_Conjuntos/conj4.webp'),
-(13, 3, 'Calça de Moletom Lettering Drop 07', 'Calça de moletom com conforto premium e ajuste elástico.', 239.90, 25, 'imagens/calcas/Calça Moletom.webp'),
+(13, 3, 'Calça Rosa', 'Calça de moletom com conforto premium e ajuste elástico.', 239.90, 25, 'imagens/calcas/Calça Rosa.webp'),
 (14, 3, 'Calça de Moletom Branca Drop 08', 'Visual clean e contemporâneo com tecido confortável.', 247.90, 22, 'imagens/calcas/calça branca.webp'),
 (15, 3, 'Calça de Moletom Azul Drop 09', 'Corte esportivo versátil e toque macio.', 249.90, 22, 'imagens/calcas/calça azul.webp'),
 (16, 3, 'Calça Jeans Baggy Hard', 'Modelagem baggy com jeans encorpado de alta gramatura.', 269.90, 20, 'imagens/calcas/calça jeans hard 2.webp'),
@@ -175,9 +179,16 @@ INSERT INTO produtos (id_produto, id_categoria, nome_produto, descricao, preco, 
 (37, 5, 'Cinto Lunar BL', 'Cinto preto com fivelas e tachas metálicas em formato de lua.', 119.90, 35, 'imagens/cintos/cinto lunar bl.webp'),
 (38, 5, 'Cinto Marrom Star', 'Cinto marrom com fivelas e tachas metálicas em formato de estrela.', 119.90, 35, 'imagens/cintos/cinto marrom star.webp'),
 (39, 5, 'Cinto Couro Cowboy', 'Cinto de couro cowboy com fivelas e tachas metálicas.', 119.90, 35, 'imagens/cintos/cinto couro cowboy.webp'),
-(40, 1, 'Camisa Boxy Sant BR', 'Camisa Boxy Sant BR com estampa exclusiva e caimento oversized.', 139.90, 40, 'imagens/camisas/camisa box sant br.webp'),
-(41, 1, 'Camisa Boxy Red Los Angeles', 'Camisa Boxy Red Los Angeles com visual urbano e tecido encorpado.', 139.90, 40, 'imagens/camisas/camisa box red los angeles.webp'),
-(42, 1, 'Camisa Boxy blue listrad', 'Camisa Boxy blue listrad com estilo esportivo e caimento streetwear amplo.', 139.90, 40, 'imagens/camisas/camisa box blue listrad.jpeg')
+(40, 1, 'camisa-box-blue-cartier', 'Camisa streetwaer e caimento boxy.', 139.90, 40, 'imagens/camisas/camisa-box-blue-cartier.webp'),
+(41, 1, 'camisa-box-hali-stetic', 'camisa box hali stetic com estilo streetwear e caimento boxy amplo.', 139.90, 40, 'imagens/camisas/camisa-box-hali-stetic.webp'),
+(42, 2, 'conjunto dark camuflado', 'Visual urbano e com textura premium.', 299.90, 40, 'imagens/blusas_Conjuntos/conjunto dark camuflado.webp'),
+(43, 2, 'conjunto camuflado street', 'Visual urbano e com textura premium.', 299.90, 40, 'imagens/blusas_Conjuntos/conjunto camuflado street.webp'),
+(44, 3, 'calça preta', 'Calça de moletom com conforto premium e ajuste elástico.', 249.90, 40, 'imagens/calcas/calça preta.webp'),
+(45, 3, 'calça dark bug', 'Corte oversized com tipografia de uma centopéia gravada ao longo da perna.', 269.90, 40, 'imagens/calcas/calça dark bug.webp'),
+(46, 4, 'Star Pattern', 'Edição cinza em lã macia com estampa frontal estilo geometric.', 79.90, 40, 'imagens/gorros/Star Pattern.webp'),
+(47, 4, 'Black Beanie grills', 'Edição preta em lã macia com estampa frontal de dentes cravejados.', 79.90, 40, 'imagens/gorros/Black Beanie grills.webp'),
+(48, 4, 'Black Beanie', '"Edição preta em lã macia com estampa frontal de cruzes góticas.', 79.90, 40, 'imagens/gorros/Black Beanie.webp')
+
 ON DUPLICATE KEY UPDATE
     id_categoria = VALUES(id_categoria),
     nome_produto = VALUES(nome_produto),
@@ -376,6 +387,7 @@ WHERE p.id_pedido IS NULL;
 --   ainda não finalizou nenhuma compra de streetwear.
 -- - Qual consulta usar: A consulta 4 (LEFT JOIN com IS NULL), pois isola perfeitamente 
 --   os clientes sem histórico de compras para ações direcionadas.
+<<<<<<< HEAD
 -- =====================================================================
 
 -- ============================================================================
@@ -573,4 +585,6 @@ SELECT COUNT(*) AS total_usuarios FROM usuarios;
 SELECT COUNT(*) AS total_produtos FROM produtos;
 
 SELECT COUNT(*) AS total_pedidos FROM pedidos;
+
+-- =====================================================================
 

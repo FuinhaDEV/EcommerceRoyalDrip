@@ -1,7 +1,3 @@
-"""Catálogo de produtos da Royal Drip (IDs 1 a 41).
-
-Fica separado do app.py para o arquivo principal ficar enxuto.
-"""
 
 PRODUTOS = {
     # CAMISETAS (IDs 1 a 6)
@@ -111,7 +107,8 @@ PRODUTOS = {
         ],
     },
 
-    # CAMISETAS NOVAS (IDs 40 a 42) - ficam aqui só para aparecerem junto das
+    # CAMISETAS NOVAS (IDs 40 a 41) - ficam aqui só para aparecerem junto das
+
     # ATENÇÃO: preço, descrição e medidas abaixo são provisórios; ajuste.
     
     40: {
@@ -133,11 +130,12 @@ PRODUTOS = {
     },
     41: {
         "id": 41,
+
         "nome": "camisa-box-hali-stetic",
         "titulo": "camisa-box-hali-stetic",
         "preco": 139.90,
         "imagem": "imagens/camisas/camisa-box-hali-stetic.webp",
-        "descricao": "camisa box hali stetic com estilo esportivo e caimento boxy amplo.",
+        "descricao": "camisa box hali stetic com estilo streetwear e caimento boxy amplo.",
         "tamanhos": ["P", "M", "G", "GG", "XG"],
         "categoria": "Camisetas",
         "medidas": [
@@ -190,6 +188,7 @@ PRODUTOS = {
         "titulo": "conjunto branco",
         "preco": 319.90,
         "imagem": "imagens/blusas_Conjuntos/conjunto branco.webp",
+
         "descricao": "Estilo minimalista com acabamento refinado e tecido macio.",
         "tamanhos": ["P", "M", "G", "GG", "XG"],
         "categoria": "Conjuntos",
@@ -218,6 +217,7 @@ PRODUTOS = {
             {"tamanho": "XG", "Q": 98, "A": 113, "L": 39.5},
         ],
     },
+
     42: {
             "id": 42,
             "nome": "conjunto dark camuflado",
@@ -252,6 +252,7 @@ PRODUTOS = {
                 {"tamanho": "XG", "Q": 98, "A": 113, "L": 40},
             ],
         },
+
     11: {
         "id": 11,
         "nome": "conjunto camuflado street drop5",
@@ -290,10 +291,12 @@ PRODUTOS = {
     # CALÇAS (IDs 13 a 22)
     13: {
         "id": 13,
+
         "nome": "Calça Rosa",
         "titulo": "Calça Rosa",
         "preco": 239.90,
         "imagem": "imagens/calcas/Calça Rosa.webp",
+
         "descricao": "Calça de moletom com conforto premium e ajuste elástico.",
         "tamanhos": ["P", "M", "G", "GG", "XG"],
         "categoria": "Calças",
@@ -339,6 +342,7 @@ PRODUTOS = {
             {"tamanho": "XG", "Q": 99, "A": 114, "L": 40.5},
         ],
     },
+
     44: {
             "id": 44,
             "nome": "calça preta",
@@ -475,6 +479,7 @@ PRODUTOS = {
             {"tamanho": "46", "Q": 97, "A": 115, "L": 39},
         ],
     },
+
     45: {
             "id": 45,
             "nome": "calça dark bug",
@@ -538,6 +543,7 @@ PRODUTOS = {
         "categoria": "Gorros",
         "medidas": [{"tamanho": "Único", "Q": 54, "A": 22, "L": 20}],
     },
+
      48: {
             "id": 48,
             "nome": "Black Beanie",
@@ -571,6 +577,7 @@ PRODUTOS = {
               "categoria": "Gorros",
               "medidas": [{"tamanho": "Único", "Q": 54, "A": 22, "L": 20}],
           },
+
     27: {
         "id": 27,
         "nome": "gorro white red",
@@ -705,7 +712,7 @@ PRODUTOS = {
         "categoria": "Cintos",
         "medidas": [{"tamanho": "Único"}],
     },
-    
+
     39: {
         "id": 39,
         "nome": "cinto couro cowboy",
