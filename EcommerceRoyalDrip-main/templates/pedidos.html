@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block titulo %}Meus Pedidos | Royal Drip{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/pedidos.css') }}" />
+{% endblock %}
+
+{% block conteudo %}
+<main class="rd-pedidos-page">
+  <div class="rd-pedidos-container">
+    <header class="rd-pedidos-header">
+      <h1 class="rd-pedidos-titulo">Meus pedidos</h1>
+      <p class="rd-pedidos-subtitulo">Acompanhe o status das suas compras.</p>
+    </header>
+
+    {% if erro %}
+      <div class="alerta alerta-erro rd-pedidos-alerta">{{ erro }}</div>
+    {% elif pedidos %}
+      <div class="rd-pedidos-lista">
+        {% for p in pedidos %}
+          {% set status_texto = p.status_pedido or "Em andamento" %}
+          {% set status_lower = status_texto | lower %}
+          {% set eh_finalizado = "finaliz" in status_lower or "entreg" in status_lower or "conclu" in status_lower %}
+          {% set qtd_itens = p.qtd_itens if p.qtd_itens is defined and p.qtd_itens else (p.itens | length if p.itens is defined and p.itens else 1) %}
+
+          <article class="rd-pedido-card">
+            <div class="rd-pedido-topo">
+              <div class="rd-pedido-esquerda">
+                <div class="rd-caixinha-icone" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                    <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                    <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                  </svg>
+                </div>
+
+                <div class="rd-pedido-dados">
+                  <h2 class="rd-pedido-numero">Pedido #{{ p.id_pedido }}</h2>
+                  <p class="rd-pedido-meta">
+                    {{ p.data_pedido.strftime("%d/%m/%Y") if p.data_pedido else "-" }}
+                    &bull;
+                    {{ qtd_itens }} {{ "item" if qtd_itens == 1 else "itens" }}
+                  </p>
+                </div>
+              </div>
+
+              <div class="rd-pedido-direita">
+                <span class="rd-badge-status {{ 'is-finalizado' if eh_finalizado else 'is-andamento' }}">
+                  {{ status_texto }}
+                </span>
+                <p class="rd-pedido-valor">
+                  R$ {{ "%.2f"|format(p.valor_total or 0)|replace(".", ",") }}
+                </p>
+              </div>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="alerta alerta-vazio rd-pedidos-alerta">
+        Nenhum pedido cadastrado até o momento.
+      </div>
+    {% endif %}
+
+    <div class="rd-voltar-wrap">
+      <a class="voltar" href="{{ url_for('index') }}">&larr; Voltar para a loja</a>
+    </div>
+  </div>
+</main>
+{% endblock %}

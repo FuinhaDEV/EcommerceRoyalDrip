@@ -1,0 +1,351 @@
+/* ===== PÁGINA DE PEDIDOS — ROYAL DRIP =====
+   Carregue style.css ANTES deste arquivo.
+   Reaproveita --bg, --text, --muted e o azul-marinho #001f54 do site. */
+
+:root {
+  --pedidos-bg: #eef3fa;
+  --pedidos-navy: #001f54;
+  --pedidos-navy-hover: #002d7a;
+  --pedidos-surface: #ffffff;
+  --pedidos-border: #d9e2f0;
+  --pedidos-row-border: #e6ecf5;
+  --pedidos-status-bg: #f0f8ed;
+  --pedidos-status-text: #2d5a28;
+  --pedidos-status-border: #cfe5c8;
+}
+
+.pedidos-page {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 36px 20px 56px;
+  background-color: var(--pedidos-bg);
+  min-height: calc(100vh - 220px);
+  border-radius: 16px;
+}
+
+.pedidos-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.pedidos-titulo {
+  margin: 0 0 6px;
+  text-align: left;
+  font-size: clamp(1.7rem, 2.2vw, 2.35rem);
+  font-weight: 800;
+  color: var(--pedidos-navy);
+  letter-spacing: -0.02em;
+}
+
+.pedidos-subtitulo {
+  margin: 0;
+  text-align: left;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* ----- Cards de resumo (ex.: Total de pedidos / Finalizados) ----- */
+
+.pedidos-resumo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.resumo-card {
+  background: var(--pedidos-surface);
+  border: 1px solid var(--pedidos-border);
+  border-top: 4px solid var(--pedidos-navy);
+  border-radius: 12px;
+  padding: 18px 20px;
+  box-shadow: 0 6px 20px rgba(0, 31, 84, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.resumo-card-valor {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.15;
+}
+
+.resumo-card-label {
+  margin: 4px 0 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.resumo-card-icone {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--pedidos-bg);
+  color: var(--pedidos-navy);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.resumo-card-icone.sucesso {
+  background: var(--pedidos-status-bg);
+  color: var(--pedidos-status-text);
+}
+
+.resumo-card-icone svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* ----- Container principal branco com cantos arredondados ----- */
+
+.pedidos-card {
+  background: var(--pedidos-surface);
+  border: 1px solid var(--pedidos-border);
+  border-top: 4px solid var(--pedidos-navy);
+  border-radius: 12px;
+  box-shadow: 0 10px 32px rgba(0, 31, 84, 0.07);
+  overflow: hidden;
+}
+
+.pedidos-card-topo {
+  padding: 16px 22px;
+  border-bottom: 1px solid var(--pedidos-row-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.pedidos-card-titulo {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--pedidos-navy);
+}
+
+/* ----- Tabela (compatível com o seu pedidos.html atual) ----- */
+
+.tabela-pedidos-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.tabela-pedidos {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.tabela-pedidos th,
+.tabela-pedidos td {
+  padding: 18px 22px;
+  text-align: left;
+  border-bottom: 1px solid var(--pedidos-row-border);
+  vertical-align: middle;
+}
+
+.tabela-pedidos th {
+  background: #f7f9fc;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--pedidos-navy);
+  white-space: nowrap;
+}
+
+.tabela-pedidos tbody tr {
+  transition: background-color 0.2s ease;
+}
+
+.tabela-pedidos tbody tr:hover {
+  background-color: #f4f7fc;
+}
+
+.tabela-pedidos tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.pedido-numero {
+  font-weight: 700;
+  color: var(--pedidos-navy);
+  white-space: nowrap;
+}
+
+.pedido-data {
+  color: var(--muted);
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.pedido-valor {
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.col-direita {
+  text-align: right !important;
+}
+
+/* ----- Etiqueta de status verde (mesma paleta da .frete) ----- */
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  background: var(--pedidos-status-bg);
+  color: var(--pedidos-status-text);
+  border: 1px solid var(--pedidos-status-border);
+  white-space: nowrap;
+}
+
+/* ----- Botão azul de detalhes ----- */
+
+.btn-detalhes {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 6px;
+  background-color: var(--pedidos-navy);
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+  white-space: nowrap;
+}
+
+.btn-detalhes:hover {
+  background-color: var(--pedidos-navy-hover);
+  transform: translateY(-1px);
+}
+
+.btn-detalhes svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* ----- Avisos ----- */
+
+.pedidos-aviso {
+  margin: 0;
+}
+
+.alerta-vazio {
+  background: var(--pedidos-surface);
+  border: 1px solid var(--pedidos-border);
+  border-left: 4px solid var(--pedidos-navy);
+  color: var(--pedidos-navy);
+  font-weight: 600;
+}
+
+/* ----- Rodapé interno / Voltar ----- */
+
+.pedidos-rodape {
+  margin-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.pedidos-page .voltar {
+  margin: 0;
+  font-weight: 700;
+  color: var(--pedidos-navy);
+}
+
+.pedidos-page .voltar:hover {
+  color: var(--pedidos-navy-hover);
+  text-decoration: underline;
+}
+
+.link-todos-pedidos {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--pedidos-navy);
+  text-decoration: none;
+}
+
+.link-todos-pedidos:hover {
+  text-decoration: underline;
+}
+
+/* ===== Responsivo (mobile: cada pedido vira bloco espaçado) ===== */
+
+@media (max-width: 768px) {
+  .pedidos-page {
+    margin: 0;
+    padding: 24px 14px 40px;
+    border-radius: 0;
+  }
+
+  .tabela-pedidos thead {
+    display: none;
+  }
+
+  .tabela-pedidos,
+  .tabela-pedidos tbody,
+  .tabela-pedidos tr,
+  .tabela-pedidos td {
+    display: block;
+    width: 100%;
+  }
+
+  .tabela-pedidos tr {
+    padding: 16px 18px;
+    border-bottom: 1px solid var(--pedidos-row-border);
+  }
+
+  .tabela-pedidos tbody tr:last-child {
+    border-bottom: none;
+  }
+
+  .tabela-pedidos td,
+  .col-direita {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 7px 0;
+    border-bottom: none;
+    text-align: right !important;
+  }
+
+  .tabela-pedidos td::before {
+    content: attr(data-label);
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    text-align: left;
+  }
+}
+
+/* Fundo azul clarinho opcional quando o body ou main tiver a classe .pagina-pedidos-bg */
+body.pagina-pedidos-bg {
+  background-color: #eef3fa;
+}
